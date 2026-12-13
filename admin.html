@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Portfolio – Teacher & Admin Portal (Kelas 11)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .login-box {
+      max-width: 440px;
+      margin: 48px auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    h1 { margin: 6px 0 4px; font-size: 22px; font-weight: 800; }
+    h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .input-control, select, textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      min-height: 42px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
+    .alert {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .alert-error { background: var(--danger-soft); color: var(--danger); }
+    .alert-success { background: var(--success-soft); color: var(--success); }
+    .alert-warn { background: var(--warn-soft); color: var(--warn); }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--surface);
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--success-soft); color: var(--success); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+
+    .sub-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+    @media (min-width: 768px) {
+      .rubric-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .answer-preview {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN GURU / ADMIN -->
+    <section id="adminLoginView" class="card login-box">
+      <span class="badge">English Portfolio · Teacher & Admin (Kelas 11)</span>
+      <h1>Masuk Portal Guru / Admin</h1>
+      <p class="muted">Gunakan akun ber-role <strong>TEACHER</strong> atau <strong>ADMIN</strong> untuk memantau rekap dan menilai rubrik portofolio Kelas 11.</p>
+
+      <div id="adminLoginAlert" class="alert alert-error hidden"></div>
+
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminNis">NIS / ID Akun</label>
+          <input id="adminNis" type="text" class="input-control" required placeholder="Masukkan NIS guru/admin" />
+        </div>
+        <div class="field">
+          <label for="adminPin">PIN</label>
+          <input id="adminPin" type="password" class="input-control" required placeholder="Masukkan PIN" />
+        </div>
+        <button type="submit" id="adminLoginBtn" class="btn btn-primary" style="width:100%;">Masuk Dashboard Guru</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD GURU / ADMIN -->
+    <main id="adminDashboardView" class="hidden">
+      <header class="topbar">
+        <div>
+          <span class="badge">PORTAL GURU & ADMIN · PORTOFOLIO KELAS 11</span>
+          <h1 id="adminGreeting">Dashboard Pemantauan & Penilaian</h1>
+          <p class="muted" id="adminMeta">Akun: -</p>
+        </div>
+        <div class="toolbar">
+          <select id="kelasFilterSelect" style="width:auto; min-width:150px;">
+            <option value="ALL">Semua Kelas</option>
+          </select>
+          <button type="button" id="refreshBtn" class="btn btn-secondary">Muat Ulang</button>
+          <button type="button" id="recalcBtn" class="btn btn-primary">Hitung Ulang Rekap</button>
+          <a href="bank_kelas11.html" class="btn btn-secondary">Bank Kelas 11</a>
+          <a href="index.html" class="btn btn-secondary">Portal Siswa</a>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger-soft">Keluar</button>
+        </div>
+      </header>
+
+      <div id="adminNotice" class="alert hidden"></div>
+
+      <!-- KPI -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="muted">Total Siswa</div>
+          <div id="kpiTotalSiswa" class="kpi-val">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="muted">Target Tercapai</div>
+          <div id="kpiTercapai" class="kpi-val" style="color:var(--success);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="muted">Perlu Perhatian</div>
+          <div id="kpiPerluPerhatian" class="kpi-val" style="color:var(--warn);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="muted">Menunggu Rubrik</div>
+          <div id="kpiMenungguRubrik" class="kpi-val" style="color:var(--primary);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="muted">Rata-Rata Kelas</div>
+          <div id="kpiRataKelas" class="kpi-val">0</div>
+        </div>
+      </section>
+
+      <!-- Navigasi Tab -->
+      <div class="tabs">
+        <button type="button" class="btn btn-secondary tab-btn active" data-tab="rekapTab">Rekap & Peringatan Siswa</button>
+        <button type="button" class="btn btn-secondary tab-btn" data-tab="rubricTab">Penilaian Rubrik & Kiriman</button>
+        <button type="button" class="btn btn-secondary tab-btn" data-tab="hashToolTab">Generator PIN Hash Siswa</button>
+      </div>
+
+      <!-- TAB 1: REKAP SISWA -->
+      <section id="rekapTab" class="card">
+        <h2>Rekap Pencapaian Target Portofolio Siswa</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NIS</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Selesai</th>
+                <th>Rata-Rata</th>
+                <th>Terlambat</th>
+                <th>Status Target</th>
+                <th>Pesan / Peringatan</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PENILAIAN RUBRIK -->
+      <section id="rubricTab" class="card hidden">
+        <h2>Daftar Kiriman Tugas & Penilaian Rubrik (Writing / Speaking / Essay)</h2>
+        <p class="muted">Bobot rubrik standar: Grammar (25) + Vocabulary (25) + Content (30) + Organization (20) = 100.</p>
+        <div id="submissionsList"></div>
+      </section>
+
+      <!-- TAB 3: GENERATOR PIN HASH -->
+      <section id="hashToolTab" class="card hidden">
+        <h2>Generator Hash PIN untuk Akun Baru</h2>
+        <p class="muted">Masukkan PIN awal siswa untuk menghasilkan <code>pin_hash</code> dan <code>salt</code> yang disalin ke sheet <code>USERS</code>.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; max-width:480px;">
+          <input id="rawPinForHash" type="text" class="input-control" placeholder="Contoh: 20261101 atau 1234" style="flex:1;" />
+          <button type="button" id="genHashBtn" class="btn btn-primary">Buat Hash</button>
+        </div>
+        <div id="hashResultBox" class="answer-preview hidden" style="margin-top:12px; word-break:break-all;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycby3QTMp5q2YTF-v4CSvaWqEI9R0-jVuCZ8ZjpOaJ3m4bg3-VkGTx8CwLSaBGCwghxp0/exec';
+    const ADMIN_SESSION_KEY = 'EP_ADMIN_SESSION_DATA';
+
+    let adminSession = null;
+    let latestSubmissions = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+        adminSession = raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        adminSession = null;
+      }
+
+      if (adminSession && adminSession.token && ['TEACHER', 'ADMIN'].includes(String(adminSession.role || '').toUpperCase())) {
+        showAdminDashboard();
+        await loadAdminDashboard();
+      } else {
+        showAdminLogin();
+      }
+
+      document.getElementById('adminLoginForm').addEventListener('submit', onAdminLogin);
+      document.getElementById('adminLogoutBtn').addEventListener('click', onAdminLogout);
+      document.getElementById('refreshBtn').addEventListener('click', () => loadAdminDashboard());
+      document.getElementById('recalcBtn').addEventListener('click', onRecalculateRekap);
+      document.getElementById('kelasFilterSelect').addEventListener('change', () => loadAdminDashboard());
+      document.getElementById('genHashBtn').addEventListener('click', onGeneratePinHash);
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-tab');
+          ['rekapTab', 'rubricTab', 'hashToolTab'].forEach((secId) => {
+            document.getElementById(secId).classList.toggle('hidden', secId !== targetId);
+          });
+        });
+      });
+    });
+
+    async function onAdminLogin(e) {
+      e.preventDefault();
+      const alertEl = document.getElementById('adminLoginAlert');
+      alertEl.classList.add('hidden');
+
+      const nis = document.getElementById('adminNis').value.trim();
+      const pin = document.getElementById('adminPin').value.trim();
+      const btn = document.getElementById('adminLoginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', nis, pin })
+        });
+        const data = await res.json();
+        if (!data.ok || !data.session) {
+          alertEl.textContent = data.error || 'Login gagal.';
+          alertEl.classList.remove('hidden');
+          return;
+        }
+        const role = String(data.session.role || '').toUpperCase();
+        if (role !== 'TEACHER' && role !== 'ADMIN') {
+          alertEl.textContent = 'Akun ini bukan role TEACHER atau ADMIN.';
+          alertEl.classList.remove('hidden');
+          return;
+        }
+        adminSession = data.session;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(adminSession));
+        showAdminDashboard();
+        await loadAdminDashboard();
+      } catch (err) {
+        alertEl.textContent = 'Gagal terhubung ke server.';
+        alertEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Dashboard Guru';
+      }
+    }
+
+    async function onAdminLogout() {
+      if (adminSession && adminSession.token) {
+        try {
+          await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'logout', token: adminSession.token })
+          });
+        } catch (err) {}
+      }
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      adminSession = null;
+      showAdminLogin();
+    }
+
+    async function loadAdminDashboard() {
+      if (!adminSession || !adminSession.token) return;
+      const kelasId = document.getElementById('kelasFilterSelect').value || 'ALL';
+      const url = `${API_URL}?action=get_admin_dashboard&token=${encodeURIComponent(adminSession.token)}&kelas_id=${encodeURIComponent(kelasId)}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok) {
+          showNotice('alert-error', data.error || 'Gagal memuat dashboard guru.');
+          return;
+        }
+        populateClassFilter(data.classes || [], kelasId);
+        renderKpi(data.kpi || {});
+        renderRekapTable(data.students || []);
+        latestSubmissions = data.submissions || [];
+        renderSubmissions(latestSubmissions);
+      } catch (err) {
+        showNotice('alert-error', 'Kesalahan jaringan saat memuat data guru.');
+      }
+    }
+
+    async function onRecalculateRekap() {
+      if (!adminSession || !adminSession.token) return;
+      const kelasId = document.getElementById('kelasFilterSelect').value || 'ALL';
+      const btn = document.getElementById('recalcBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menghitung...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'recalculate_rekap', token: adminSession.token, kelas_id: kelasId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showNotice('alert-success', data.message || 'Rekap diperbarui.');
+          await loadAdminDashboard();
+        } else {
+          showNotice('alert-error', data.error || 'Gagal memperbarui rekap.');
+        }
+      } catch (err) {
+        showNotice('alert-error', 'Kesalahan jaringan saat memperbarui rekap.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Hitung Ulang Rekap';
+      }
+    }
+
+    async function onGeneratePinHash() {
+      if (!adminSession || !adminSession.token) return;
+      const rawPin = document.getElementById('rawPinForHash').value.trim();
+      const box = document.getElementById('hashResultBox');
+      if (rawPin.length < 4) {
+        box.textContent = 'PIN minimal 4 karakter.';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'generate_pin_hash', token: adminSession.token, pin: rawPin })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        box.innerHTML =
+          `<strong>PIN:</strong> ${escapeHtml(rawPin)}<br/>` +
+          `<strong>pin_hash:</strong> <code>${escapeHtml(data.pin_hash)}</code><br/>` +
+          `<strong>salt:</strong> <code>${escapeHtml(data.salt || '')}</code>`;
+      } else {
+        box.textContent = data.error || 'Gagal membuat hash.';
+      }
+      box.classList.remove('hidden');
+    }
+
+    function populateClassFilter(classes, currentVal) {
+      const sel = document.getElementById('kelasFilterSelect');
+      const options = [`<option value="ALL">Semua Kelas</option>`].concat(
+        classes.map((c) => `<option value="${escapeHtml(c.kelas_id)}">${escapeHtml(c.nama_kelas)}</option>`)
+      );
+      sel.innerHTML = options.join('');
+      if ([...sel.options].some((o) => o.value === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function renderKpi(kpi) {
+      document.getElementById('kpiTotalSiswa').textContent = kpi.total_siswa ?? 0;
+      document.getElementById('kpiTercapai').textContent = kpi.target_tercapai ?? 0;
+      document.getElementById('kpiPerluPerhatian').textContent = kpi.perlu_perhatian ?? 0;
+      document.getElementById('kpiMenungguRubrik').textContent = kpi.menunggu_rubrik ?? 0;
+      document.getElementById('kpiRataKelas').textContent = kpi.rata_rata_kelas ?? 0;
+    }
+
+    function renderRekapTable(students) {
+      const tbody = document.getElementById('rekapTableBody');
+      if (!students.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="muted">Belum ada data siswa.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = students
+        .map((s) => {
+          const isOk = String(s.status_target).toUpperCase() === 'TERCAPAI';
+          return `
+            <tr>
+              <td>${escapeHtml(s.nis)}</td>
+              <td><strong>${escapeHtml(s.nama_lengkap)}</strong></td>
+              <td>${escapeHtml(s.nama_kelas)}</td>
+              <td>${s.tugas_selesai}/${s.total_tugas_aktif} (${s.persen_selesai}%)</td>
+              <td><strong>${s.rata_rata_nilai}</strong></td>
+              <td>${s.jumlah_terlambat}</td>
+              <td><span class="pill ${isOk ? 'pill-ok' : 'pill-warn'}">${escapeHtml(s.status_target)}</span></td>
+              <td>${escapeHtml(s.pesan_peringatan)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function formatAnswerContent(rawAns) {
+      const txt = String(rawAns || '');
+      if (!txt) return '[Kosong]';
+      if (/^https?:\/\/\S+$/i.test(txt.trim())) {
+        return `<a href="${escapeHtml(txt.trim())}" target="_blank" rel="noopener noreferrer">Buka Tautan / Rekaman Audio</a>`;
+      }
+      return escapeHtml(txt);
+    }
+
+    function renderSubmissions(submissions) {
+      const container = document.getElementById('submissionsList');
+      if (!submissions.length) {
+        container.innerHTML = `<p class="muted">Belum ada kiriman tugas.</p>`;
+        return;
+      }
+
+      container.innerHTML = submissions
+        .map((sub) => {
+          const itemsHtml = (sub.items || [])
+            .map(
+              (it) => `
+              <div class="answer-preview">
+                <div><strong>${escapeHtml(it.soal_id)}</strong> · Skor: <strong>${it.skor_item !== '' ? escapeHtml(it.skor_item) : '-'}</strong> (${escapeHtml(it.diperiksa_oleh)})</div>
+                <div style="margin-top:4px; white-space:pre-wrap;">${formatAnswerContent(it.jawaban_siswa)}</div>
+              </div>
+            `
+            )
+            .join('');
+
+          const hasExistingScore = sub.nilai_akhir !== null && !isNaN(Number(sub.nilai_akhir));
+          const baseVal = hasExistingScore ? Number(sub.nilai_akhir) : null;
+          const gVal = baseVal !== null ? Math.round(baseVal * 0.25 * 10) / 10 : '';
+          const vVal = baseVal !== null ? Math.round(baseVal * 0.25 * 10) / 10 : '';
+          const cVal = baseVal !== null ? Math.round(baseVal * 0.30 * 10) / 10 : '';
+          const oVal = baseVal !== null ? Math.round(baseVal * 0.20 * 10) / 10 : '';
+
+          return `
+            <div class="sub-card" data-hasil-id="${escapeHtml(sub.hasil_id)}">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>${escapeHtml(sub.nama_lengkap)}</strong> (${escapeHtml(sub.nis)}) · <span class="muted">${escapeHtml(sub.nama_kelas)}</span>
+                  <div class="muted">${escapeHtml(sub.tugas_id)} — ${escapeHtml(sub.judul_tugas)} · ID: <code>${escapeHtml(sub.hasil_id)}</code></div>
+                </div>
+                <div>
+                  <span class="pill ${sub.status_pengerjaan === 'SELESAI' ? 'pill-ok' : 'pill-warn'}">${escapeHtml(sub.status_pengerjaan)}</span>
+                  ${hasExistingScore ? `<span class="pill pill-ok" style="margin-left:6px;">Nilai: ${escapeHtml(sub.nilai_akhir)}</span>` : ''}
+                </div>
+              </div>
+
+              ${itemsHtml}
+
+              <div class="rubric-grid">
+                <div>
+                  <label class="muted">Grammar (max 25)</label>
+                  <input type="number" min="0" max="25" step="0.5" class="input-control r-grammar" placeholder="0 - 25" value="${gVal}" />
+                </div>
+                <div>
+                  <label class="muted">Vocabulary (max 25)</label>
+                  <input type="number" min="0" max="25" step="0.5" class="input-control r-vocab" placeholder="0 - 25" value="${vVal}" />
+                </div>
+                <div>
+                  <label class="muted">Content (max 30)</label>
+                  <input type="number" min="0" max="30" step="0.5" class="input-control r-content" placeholder="0 - 30" value="${cVal}" />
+                </div>
+                <div>
+                  <label class="muted">Organization (max 20)</label>
+                  <input type="number" min="0" max="20" step="0.5" class="input-control r-org" placeholder="0 - 20" value="${oVal}" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label class="muted">Catatan Guru</label>
+                <textarea class="r-note" placeholder="Tulis umpan balik untuk siswa...">${escapeHtml(sub.catatan_guru)}</textarea>
+              </div>
+
+              <button type="button" class="btn btn-primary save-rubric-btn" data-save-hasil="${escapeHtml(sub.hasil_id)}">Simpan Nilai Rubrik</button>
+            </div>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.save-rubric-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const hasilId = btn.getAttribute('data-save-hasil');
+          const card = container.querySelector(`.sub-card[data-hasil-id="${CSS.escape(hasilId)}"]`);
+          const g = Number(card.querySelector('.r-grammar').value) || 0;
+          const v = Number(card.querySelector('.r-vocab').value) || 0;
+          const c = Number(card.querySelector('.r-content').value) || 0;
+          const o = Number(card.querySelector('.r-org').value) || 0;
+          const note = card.querySelector('.r-note').value.trim();
+
+          const rubricScores = [
+            { aspek: 'Grammar', skor: Math.min(25, Math.max(0, g)), max: 25 },
+            { aspek: 'Vocabulary', skor: Math.min(25, Math.max(0, v)), max: 25 },
+            { aspek: 'Content', skor: Math.min(30, Math.max(0, c)), max: 30 },
+            { aspek: 'Organization', skor: Math.min(20, Math.max(0, o)), max: 20 }
+          ];
+
+          btn.disabled = true;
+          btn.textContent = 'Menyimpan...';
+
+          try {
+            const res = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'grade_rubric',
+                token: adminSession.token,
+                hasil_id: hasilId,
+                rubricScores,
+                catatanGuru: note
+              })
+            });
+            const data = await res.json();
+            if (data.ok) {
+              showNotice('alert-success', data.message || 'Nilai rubrik tersimpan.');
+              await loadAdminDashboard();
+            } else {
+              showNotice('alert-error', data.error || 'Gagal menyimpan nilai rubrik.');
+            }
+          } catch (err) {
+            showNotice('alert-error', 'Kesalahan jaringan saat menyimpan nilai rubrik.');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Nilai Rubrik';
+          }
+        });
+      });
+    }
+
+    function showAdminLogin() {
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('adminLoginView').classList.remove('hidden');
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      document.getElementById('adminGreeting').textContent = `Halo, ${adminSession.nama_lengkap || 'Guru/Admin'}`;
+      document.getElementById('adminMeta').textContent = `Role: ${adminSession.role} · NIS: ${adminSession.nis}`;
+    }
+
+    function showNotice(cls, msg) {
+      const el = document.getElementById('adminNotice');
+      el.className = `alert ${cls}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

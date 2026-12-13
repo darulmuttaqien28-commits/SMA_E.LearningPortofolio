@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>English Portfolio – Student Portal (Kelas 11)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 16px 14px 36px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 780px;
+        padding: 24px 20px 44px;
+      }
+    }
+
+    .login-wrapper {
+      min-height: calc(100dvh - 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .login-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .login-subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .input-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      min-height: 40px;
+      font-size: 13px;
+      padding: 8px 12px;
+      width: auto;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      min-height: 40px;
+      font-size: 13px;
+      padding: 8px 12px;
+      width: auto;
+    }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .student-meta h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .student-meta p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.achieved {
+      background: var(--success);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .task-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .task-feedback {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border-left: 3px solid var(--primary);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pill-open {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill-pending {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== VIEW 1: LOGIN NIS + PIN ==================== -->
+    <section id="loginView" class="login-wrapper">
+      <div class="brand-badge">English Portfolio · Kelas 11 SMA</div>
+      <div class="card">
+        <h1 class="login-title">Masuk Portal Siswa</h1>
+        <p class="login-subtitle">Gunakan NIS dan PIN akun Anda untuk melihat portofolio dan tugas Bahasa Inggris Kelas 11.</p>
+
+        <div id="loginAlert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="nisInput">Nomor Induk Siswa (NIS)</label>
+            <input
+              id="nisInput"
+              name="nis"
+              type="text"
+              inputmode="numeric"
+              autocomplete="username"
+              placeholder="Contoh: 20261101"
+              class="input-control"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="pinInput">PIN / Password</label>
+            <input
+              id="pinInput"
+              name="pin"
+              type="password"
+              inputmode="numeric"
+              autocomplete="current-password"
+              placeholder="Masukkan PIN Anda"
+              class="input-control"
+              required
+            />
+          </div>
+
+          <button id="loginBtn" type="submit" class="btn btn-primary">
+            <span id="loginBtnText">Masuk ke Portofolio</span>
+          </button>
+        </form>
+
+        <p class="helper-text">
+          Akses khusus sesuai kelas terdaftar. Jika lupa PIN atau akun terkunci, hubungi guru Bahasa Inggris Anda.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DASHBOARD PORTOFOLIO SISWA ==================== -->
+    <main id="dashboardView" class="hidden">
+      <header class="topbar">
+        <div class="student-meta">
+          <h1 id="studentGreeting">Selamat belajar!</h1>
+          <p id="studentClassMeta">NIS: - · Kelas: -</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="openPinModalBtn" type="button" class="btn btn-secondary">Ganti PIN</button>
+          <button id="logoutBtn" type="button" class="btn btn-danger-soft">Keluar</button>
+        </div>
+      </header>
+
+      <div id="forcedPinNotice" class="alert alert-warn hidden">
+        Anda masih menggunakan PIN awal. Demi keamanan akun, disarankan segera mengganti PIN melalui tombol <strong>Ganti PIN</strong>.
+      </div>
+
+      <div id="targetStatusBanner" class="alert alert-warn">
+        Memuat status target portofolio...
+      </div>
+
+      <section class="kpi-grid" aria-label="Ringkasan Portofolio">
+        <div class="kpi-card">
+          <div class="kpi-label">Nilai Rata-Rata</div>
+          <div id="avgScoreValue" class="kpi-value">0</div>
+          <div id="avgTargetSub" class="kpi-sub">Target rata-rata: 80</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Tugas Selesai</div>
+          <div id="doneCountValue" class="kpi-value">0/10</div>
+          <div id="minTaskSub" class="kpi-sub">Minimal tugas wajib: 10</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Pencapaian Target</div>
+          <div id="targetPctValue" class="kpi-value">0%</div>
+          <div id="sessionExpSub" class="kpi-sub">Sesi aktif</div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Progress Target Portofolio">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:14px;">Progres Menuju Target Portofolio Kelas 11</strong>
+          <span id="targetRuleLabel" style="font-size:12px; color:var(--muted);">Target nilai 80 · Penyelesaian 90%</span>
+        </div>
+        <div class="progress-track">
+          <div id="targetProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="targetRecommendation" style="font-size:13px; color:var(--muted);">
+          Kerjakan tugas sesuai kelas Anda dan pantau pembaruan nilai setelah pengiriman.
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span>Daftar Tugas Portofolio Kelas 11</span>
+        <span id="bankSourceBadge" style="font-size:12px; font-weight:600; color:var(--primary);">Bank: BANK_11</span>
+      </div>
+
+      <section id="taskListContainer" class="task-list" aria-label="Daftar Tugas"></section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL GANTI PIN ==================== -->
+  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h2 id="pinModalTitle" style="margin:0 0 6px; font-size:18px;">Ganti PIN Akun</h2>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Masukkan PIN lama dan PIN baru (minimal 4 karakter).</p>
+
+      <div id="pinModalAlert" class="alert alert-error hidden"></div>
+
+      <form id="changePinForm">
+        <div class="field">
+          <label for="oldPinInput">PIN Lama</label>
+          <input id="oldPinInput" type="password" inputmode="numeric" class="input-control" required />
+        </div>
+        <div class="field">
+          <label for="newPinInput">PIN Baru</label>
+          <input id="newPinInput" type="password" inputmode="numeric" minlength="4" class="input-control" required />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button id="cancelPinBtn" type="button" class="btn btn-secondary">Batal</button>
+          <button id="savePinBtn" type="submit" class="btn btn-primary" style="width:auto; padding:0 18px;">Simpan PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycby3QTMp5q2YTF-v4CSvaWqEI9R0-jVuCZ8ZjpOaJ3m4bg3-VkGTx8CwLSaBGCwghxp0/exec';
+
+    const STORAGE_KEYS = {
+      SESSION: 'EP_SESSION_DATA',
+      TARGET: 'EP_ACTIVE_TARGET'
+    };
+
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const loginForm = document.getElementById('loginForm');
+    const nisInput = document.getElementById('nisInput');
+    const pinInput = document.getElementById('pinInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const loginAlert = document.getElementById('loginAlert');
+
+    const studentGreeting = document.getElementById('studentGreeting');
+    const studentClassMeta = document.getElementById('studentClassMeta');
+    const forcedPinNotice = document.getElementById('forcedPinNotice');
+    const targetStatusBanner = document.getElementById('targetStatusBanner');
+    const avgScoreValue = document.getElementById('avgScoreValue');
+    const avgTargetSub = document.getElementById('avgTargetSub');
+    const doneCountValue = document.getElementById('doneCountValue');
+    const minTaskSub = document.getElementById('minTaskSub');
+    const targetPctValue = document.getElementById('targetPctValue');
+    const sessionExpSub = document.getElementById('sessionExpSub');
+    const targetRuleLabel = document.getElementById('targetRuleLabel');
+    const targetProgressFill = document.getElementById('targetProgressFill');
+    const targetRecommendation = document.getElementById('targetRecommendation');
+    const bankSourceBadge = document.getElementById('bankSourceBadge');
+    const taskListContainer = document.getElementById('taskListContainer');
+
+    const openPinModalBtn = document.getElementById('openPinModalBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const pinModal = document.getElementById('pinModal');
+    const cancelPinBtn = document.getElementById('cancelPinBtn');
+    const changePinForm = document.getElementById('changePinForm');
+    const oldPinInput = document.getElementById('oldPinInput');
+    const newPinInput = document.getElementById('newPinInput');
+    const pinModalAlert = document.getElementById('pinModalAlert');
+    const savePinBtn = document.getElementById('savePinBtn');
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const savedSession = readJsonStorage(STORAGE_KEYS.SESSION);
+      const savedTarget = readJsonStorage(STORAGE_KEYS.TARGET);
+
+      if (savedSession && savedSession.token) {
+        renderDashboard(savedSession, savedTarget, null);
+        showDashboard();
+
+        const verified = await verifyTokenOnServer(savedSession.token);
+        if (!verified.ok) {
+          clearSessionStorage();
+          showLogin('Sesi Anda telah berakhir. Silakan login kembali.');
+          return;
+        }
+
+        const activeSession = verified.session || savedSession;
+        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(activeSession));
+        await loadStudentDashboardData(activeSession);
+      } else {
+        showLogin();
+      }
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert(loginAlert);
+
+      const nis = nisInput.value.trim();
+      const pin = pinInput.value.trim();
+
+      if (!nis || !pin) {
+        showAlert(loginAlert, 'NIS dan PIN wajib diisi.');
+        return;
+      }
+
+      setButtonLoading(loginBtn, loginBtnText, true, 'Memeriksa akun...');
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', nis: nis, pin: pin })
+        });
+
+        const data = await res.json();
+        if (!data.ok || !data.session) {
+          showAlert(loginAlert, data.error || 'NIS atau PIN tidak sesuai.');
+          return;
+        }
+
+        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(data.session));
+        if (data.target) {
+          sessionStorage.setItem(STORAGE_KEYS.TARGET, JSON.stringify(data.target));
+        }
+
+        pinInput.value = '';
+        renderDashboard(data.session, data.target, null);
+        showDashboard();
+        await loadStudentDashboardData(data.session);
+      } catch (err) {
+        showAlert(loginAlert, 'Gagal terhubung ke server. Periksa koneksi internet atau URL Web App.');
+      } finally {
+        setButtonLoading(loginBtn, loginBtnText, false, 'Masuk ke Portofolio');
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      const savedSession = readJsonStorage(STORAGE_KEYS.SESSION);
+      if (savedSession && savedSession.token) {
+        try {
+          await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'logout', token: savedSession.token })
+          });
+        } catch (err) {}
+      }
+      clearSessionStorage();
+      loginForm.reset();
+      showLogin();
+    });
+
+    openPinModalBtn.addEventListener('click', () => {
+      hideAlert(pinModalAlert);
+      changePinForm.reset();
+      pinModal.classList.remove('hidden');
+      oldPinInput.focus();
+    });
+
+    cancelPinBtn.addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+    });
+
+    changePinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert(pinModalAlert);
+
+      const savedSession = readJsonStorage(STORAGE_KEYS.SESSION);
+      if (!savedSession || !savedSession.token) {
+        pinModal.classList.add('hidden');
+        showLogin('Sesi berakhir, silakan login ulang.');
+        return;
+      }
+
+      const oldPin = oldPinInput.value.trim();
+      const newPin = newPinInput.value.trim();
+
+      if (newPin.length < 4) {
+        showAlert(pinModalAlert, 'PIN baru minimal 4 karakter.');
+        return;
+      }
+
+      savePinBtn.disabled = true;
+      savePinBtn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'change_pin', token: savedSession.token, pin: oldPin, newPin: newPin })
+        });
+
+        const data = await res.json();
+        if (!data.ok) {
+          showAlert(pinModalAlert, data.error || 'Gagal memperbarui PIN.');
+          return;
+        }
+
+        if (data.session) {
+          sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(data.session));
+          renderDashboard(data.session, readJsonStorage(STORAGE_KEYS.TARGET), null);
+        }
+        pinModal.classList.add('hidden');
+        alert('PIN berhasil diperbarui.');
+      } catch (err) {
+        showAlert(pinModalAlert, 'Terjadi kesalahan jaringan saat mengganti PIN.');
+      } finally {
+        savePinBtn.disabled = false;
+        savePinBtn.textContent = 'Simpan PIN';
+      }
+    });
+
+    async function loadStudentDashboardData(session) {
+      if (!session || !session.token) return;
+      try {
+        const url = `${API_URL}?action=get_student_dashboard&token=${encodeURIComponent(session.token)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.target) {
+            sessionStorage.setItem(STORAGE_KEYS.TARGET, JSON.stringify(data.target));
+          }
+          renderDashboard(session, data.target, data);
+        }
+      } catch (err) {}
+    }
+
+    async function verifyTokenOnServer(token) {
+      try {
+        const url = `${API_URL}?action=session&token=${encodeURIComponent(token)}`;
+        const res = await fetch(url);
+        return await res.json();
+      } catch (err) {
+        return { ok: true };
+      }
+    }
+
+    function renderDashboard(session, target, dashboardPayload) {
+      const activeTarget = target || {
+        target_rata_rata: 80,
+        target_penyelesaian_pct: 90,
+        minimal_tugas_wajib: 10
+      };
+
+      const summary = (dashboardPayload && dashboardPayload.summary) || {
+        tugas_selesai: 0,
+        total_tugas_aktif: 0,
+        minimal_tugas_wajib: Number(activeTarget.minimal_tugas_wajib) || 10,
+        persen_penyelesaian: 0,
+        rata_rata_nilai: 0
+      };
+
+      const avgScore = Number(summary.rata_rata_nilai) || 0;
+      const doneTasks = Number(summary.tugas_selesai) || 0;
+      const targetAvg = Number(activeTarget.target_rata_rata) || 80;
+      const minTasks = Number(summary.minimal_tugas_wajib || activeTarget.minimal_tugas_wajib) || 10;
+      const targetPct = Number(activeTarget.target_penyelesaian_pct) || 90;
+
+      const achievementRatio = targetAvg > 0 ? Math.min(100, Math.round((avgScore / targetAvg) * 100)) : 0;
+      const classLabel = formatClassLabel(session.nama_kelas || session.kelas_id || '-');
+      const bankCode = session.jenjang_bank || 'BANK_11';
+
+      studentGreeting.textContent = `Selamat belajar, ${session.nama_lengkap || 'Siswa'}!`;
+      studentClassMeta.textContent = `NIS: ${session.nis || '-'} · ${classLabel}`;
+      bankSourceBadge.textContent = `Bank: ${bankCode}`;
+
+      forcedPinNotice.classList.toggle('hidden', !session.wajib_ganti_pin);
+
+      avgScoreValue.textContent = avgScore;
+      avgTargetSub.textContent = `Target rata-rata: ${targetAvg}`;
+      doneCountValue.textContent = `${doneTasks}/${minTasks}`;
+      minTaskSub.textContent = `Minimal tugas wajib: ${minTasks}`;
+      targetPctValue.textContent = `${achievementRatio}%`;
+      targetRuleLabel.textContent = `Target nilai ${targetAvg} · Penyelesaian ${targetPct}%`;
+
+      if (session.expires_at) {
+        const expDate = new Date(session.expires_at);
+        sessionExpSub.textContent = `Sesi s.d. ${expDate.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
+      }
+
+      const isTargetMet = avgScore >= targetAvg && doneTasks >= minTasks;
+      targetProgressFill.style.width = `${achievementRatio}%`;
+      targetProgressFill.classList.toggle('achieved', isTargetMet);
+
+      if (isTargetMet) {
+        targetStatusBanner.className = 'alert alert-success';
+        targetStatusBanner.innerHTML =
+          `<strong>Status Portofolio: Target Tercapai</strong> — Rata-rata nilai Anda <strong>${avgScore}</strong> (target ${targetAvg}) dan tugas selesai <strong>${doneTasks}</strong>.`;
+      } else {
+        targetStatusBanner.className = 'alert alert-warn';
+        targetStatusBanner.innerHTML =
+          `<strong>Status Portofolio: Perlu Perhatian</strong> — Rata-rata nilai Anda saat ini <strong>${avgScore}</strong> dari target <strong>${targetAvg}</strong>, dan tugas selesai <strong>${doneTasks}/${minTasks}</strong>.`;
+      }
+
+      targetRecommendation.textContent =
+        `Rekomendasi: Kerjakan tugas portofolio pada ${classLabel} dan pantau pembaruan nilai serta catatan rubrik guru.`;
+
+      const taskItems = (dashboardPayload && Array.isArray(dashboardPayload.tasks) && dashboardPayload.tasks.length > 0)
+        ? dashboardPayload.tasks
+        : buildDefaultClassTasks(session);
+
+      renderClassTasks(taskItems, classLabel, bankCode);
+    }
+
+    function buildDefaultClassTasks(session) {
+      const jenjang = String(session.jenjang_bank || 'BANK_11').toUpperCase();
+      const bankMap = {
+        BANK_11: 'bank_kelas11.html',
+        BANK_12: 'bank_kelas12.html',
+        BANK_10: 'bank_kelas10.html',
+        BANK_9: 'bank_kelas9.html',
+        BANK_8: 'bank_kelas8.html'
+      };
+      const bankFile = bankMap[jenjang] || 'bank_kelas11.html';
+      const prefix = jenjang === 'BANK_11' ? 'TGS-11' : jenjang === 'BANK_9' ? 'TGS-9' : jenjang === 'BANK_8' ? 'TGS-8' : 'TGS-7';
+
+      return [
+        {
+          assignment_id: `${prefix}-ASG-01`,
+          tugas_id: `${prefix}-01`,
+          bank_file: bankFile,
+          materi: 'Analytical Exposition',
+          judul_tugas: 'Tugas 01 — Reading & Argument Structure',
+          tipe_tugas: 'AUTO_GRADED',
+          mode_akses: 'WAJIB',
+          status_pengerjaan: 'TERSEDIA',
+          nilai_akhir: null,
+          catatan_guru: ''
+        },
+        {
+          assignment_id: `${prefix}-ASG-02`,
+          tugas_id: `${prefix}-02`,
+          bank_file: bankFile,
+          materi: 'Hortatory Exposition & Cause-Effect',
+          judul_tugas: 'Tugas 02 — Cohesion & Persuasive Language',
+          tipe_tugas: 'AUTO_GRADED',
+          mode_akses: 'WAJIB',
+          status_pengerjaan: 'TERSEDIA',
+          nilai_akhir: null,
+          catatan_guru: ''
+        },
+        {
+          assignment_id: `${prefix}-ASG-03`,
+          tugas_id: `${prefix}-03`,
+          bank_file: bankFile,
+          materi: 'Portfolio Essay & Speaking Monologue',
+          judul_tugas: 'Tugas 03 — Opinion Essay & Oral Presentation',
+          tipe_tugas: 'TEACHER_RUBRIC',
+          mode_akses: 'MANDIRI',
+          status_pengerjaan: 'TERSEDIA',
+          nilai_akhir: null,
+          catatan_guru: ''
+        }
+      ];
+    }
+
+    function renderClassTasks(tasks, classLabel, bankCode) {
+      const defaultFile = resolveBankFileByCode(bankCode);
+      taskListContainer.innerHTML = tasks
+        .map((t) => {
+          const status = String(t.status_pengerjaan || 'TERSEDIA').toUpperCase();
+          const modeLabel = String(t.tipe_tugas || '').includes('RUBRIC') ? 'Rubrik Guru' : 'Penilaian Otomatis';
+          const bankFile = t.bank_file || defaultFile;
+          const href = `${bankFile}?tugas_id=${encodeURIComponent(t.tugas_id || '')}&assignment_id=${encodeURIComponent(t.assignment_id || '')}`;
+
+          let badgeHtml = `<span class="pill pill-open">Tersedia</span>`;
+          if (status === 'SELESAI') {
+            const scoreText = typeof t.nilai_akhir === 'number' && !isNaN(t.nilai_akhir) ? ` · ${t.nilai_akhir}` : '';
+            badgeHtml = `<span class="pill pill-done">Selesai${scoreText}</span>`;
+          } else if (status === 'MENUNGGU_GURU') {
+            badgeHtml = `<span class="pill pill-pending">Menunggu Guru</span>`;
+          } else if (status === 'BELUM_DIBUKA') {
+            badgeHtml = `<span class="pill pill-pending">Belum Dibuka</span>`;
+          }
+
+          const feedbackHtml = t.catatan_guru
+            ? `<div class="task-feedback"><strong>Catatan Guru:</strong> ${escapeHtml(t.catatan_guru)}</div>`
+            : '';
+
+          return `
+            <article class="task-item">
+              <div>
+                <h3 class="task-title">${escapeHtml(t.judul_tugas || t.tugas_id)}</h3>
+                <div class="task-meta">${escapeHtml(classLabel)} · ${escapeHtml(t.materi || '')} · ${escapeHtml(modeLabel)}</div>
+              </div>
+              <div class="task-actions">
+                ${badgeHtml}
+                <a href="${href}" class="btn btn-secondary" style="min-height:36px; padding:6px 12px; font-size:12.5px;">Kerjakan</a>
+              </div>
+              ${feedbackHtml}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function resolveBankFileByCode(code) {
+      const c = String(code || '').toUpperCase();
+      if (c === 'BANK_11') return 'bank_kelas11.html';
+      if (c === 'BANK_12') return 'bank_kelas12.html';
+      if (c === 'BANK_10') return 'bank_kelas10.html';
+      if (c === 'BANK_9') return 'bank_kelas9.html';
+      if (c === 'BANK_8') return 'bank_kelas8.html';
+      return 'bank_kelas7.html';
+    }
+
+    function formatClassLabel(rawLabel) {
+      const cleaned = String(rawLabel || '').trim();
+      if (!cleaned) return 'Kelas -';
+      return /^kelas\s+/i.test(cleaned) ? cleaned : `Kelas ${cleaned}`;
+    }
+
+    function showLogin(message) {
+      dashboardView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      if (message) {
+        showAlert(loginAlert, message);
+      } else {
+        hideAlert(loginAlert);
+      }
+      nisInput.focus();
+    }
+
+    function showDashboard() {
+      loginView.classList.add('hidden');
+      dashboardView.classList.remove('hidden');
+    }
+
+    function showAlert(el, msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideAlert(el) {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    function setButtonLoading(btn, labelEl, loading, text) {
+      btn.disabled = loading;
+      labelEl.textContent = text;
+    }
+
+    function readJsonStorage(key) {
+      try {
+        const raw = sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSessionStorage() {
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      sessionStorage.removeItem(STORAGE_KEYS.TARGET);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

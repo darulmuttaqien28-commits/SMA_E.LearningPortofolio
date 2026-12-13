@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Tugas Portofolio Bahasa Inggris – Kelas 11 SMA</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 6px 0 4px; font-size: 20px; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .task-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      background: var(--surface);
+    }
+    .task-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-auto { background: var(--primary-soft); color: var(--primary); }
+    .pill-rubric { background: var(--warn-soft); color: var(--warn); }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .question-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .input-control, textarea {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .rubric-info {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .alert-info { background: var(--primary-soft); color: var(--primary); }
+    .alert-success { background: var(--success-soft); color: var(--success); }
+    .alert-error { background: var(--danger-soft); color: var(--danger); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="badge" id="jenjangBadge">BANK TUGAS · KELAS 11 SMA</span>
+      <a href="index.html" class="btn btn-secondary" style="min-height:36px; padding:6px 12px; font-size:13px;">← Kembali ke Dashboard</a>
+    </div>
+
+    <div class="card">
+      <h1 id="bankTitle">Bank Tugas Portofolio Bahasa Inggris – Kelas 11</h1>
+      <p class="muted" id="studentInfoBar">Memuat identitas sesi siswa...</p>
+
+      <div class="filter-label">Filter Bulan</div>
+      <div class="filter-row" id="bulanFilterRow"></div>
+
+      <div class="filter-label">Filter Topik / Materi</div>
+      <div class="filter-row" id="materiFilterRow"></div>
+    </div>
+
+    <!-- Daftar Tugas -->
+    <section id="catalogSection" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <h2 style="margin:0; font-size:16px;">Daftar Tugas Tersedia</h2>
+        <span id="catalogCountBadge" class="muted">0 paket</span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;">Setiap pekan mencakup materi 2x pertemuan per minggu dengan latihan otomatis dan proyek rubrik portofolio.</p>
+      <div id="taskCatalogList"></div>
+    </section>
+
+    <!-- Area Pengerjaan Tugas -->
+    <section id="workspaceSection" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <span class="badge" id="activeTaskBadge">TUGAS</span>
+        <button type="button" id="backToCatalogBtn" class="btn btn-secondary" style="min-height:36px; padding:6px 12px; font-size:12.5px;">Ganti Tugas</button>
+      </div>
+      <h2 id="activeTaskTitle" style="margin:0 0 4px; font-size:18px;"></h2>
+      <p id="activeTaskInstruction" class="muted" style="margin:0 0 12px;"></p>
+
+      <div id="rubricCriteriaBox" class="rubric-info hidden">
+        <strong>Kriteria Penilaian Rubrik Guru (Total 100):</strong> Grammar (25) · Vocabulary (25) · Content & Argumentation (30) · Organization & Coherence (20).
+      </div>
+
+      <div id="audioContainer" class="alert alert-info hidden">
+        <div style="font-weight:700; margin-bottom:6px;">Audio Listening</div>
+        <audio id="taskAudioPlayer" controls preload="metadata" style="width:100%;"></audio>
+      </div>
+
+      <div id="feedbackBox" class="alert hidden"></div>
+
+      <form id="taskSubmissionForm">
+        <div id="questionsContainer"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="submit" id="submitTaskBtn" class="btn btn-primary" style="flex:1;">Kirim Jawaban Tugas</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Muat Bank Soal Modular Kelas 11 -->
+  <script src="data_bank_kelas11.js"></script>
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycby3QTMp5q2YTF-v4CSvaWqEI9R0-jVuCZ8ZjpOaJ3m4bg3-VkGTx8CwLSaBGCwghxp0/exec';
+
+    const BANK_CONFIG = window.BANK_KELAS11_DATA || {
+      jenjang: 'BANK_11',
+      kelasLabel: 'Kelas 11',
+      bulanList: ['Semua Bulan'],
+      materiList: ['Semua Materi'],
+      tasks: []
+    };
+
+    let selectedBulan = 'Semua Bulan';
+    let selectedMateri = 'Semua Materi';
+    let currentTask = null;
+    let currentAssignmentId = '';
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudioDataUrl = '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = getStudentSession();
+      const infoEl = document.getElementById('studentInfoBar');
+      if (session && session.nama_lengkap) {
+        infoEl.textContent = `Siswa: ${session.nama_lengkap} · NIS: ${session.nis || '-'} · Kelas: ${session.nama_kelas || session.kelas_id || '-'}`;
+      } else {
+        infoEl.textContent = 'Mode pratinjau bank tugas Kelas 11 (login melalui index.html untuk menyimpan nilai portofolio).';
+      }
+
+      if (!BANK_CONFIG.tasks.length) {
+        document.getElementById('taskCatalogList').innerHTML =
+          '<div class="alert alert-error">File <code>data_bank_kelas11.js</code> belum termuat. Pastikan berada di folder yang sama dengan <code>bank_kelas11.html</code>.</div>';
+        return;
+      }
+
+      renderBulanFilters();
+      renderMateriFilters();
+      renderTaskCatalog();
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedTaskId = params.get('tugas_id');
+      currentAssignmentId = params.get('assignment_id') || '';
+      if (requestedTaskId) {
+        const found = BANK_CONFIG.tasks.find((t) => t.tugas_id === requestedTaskId);
+        if (found) openTaskWorkspace(found);
+      }
+
+      document.getElementById('backToCatalogBtn').addEventListener('click', () => {
+        currentAssignmentId = '';
+        document.getElementById('workspaceSection').classList.add('hidden');
+        document.getElementById('catalogSection').classList.remove('hidden');
+      });
+
+      document.getElementById('taskSubmissionForm').addEventListener('submit', handleSubmitTask);
+    });
+
+    function getStudentSession() {
+      try {
+        const raw = sessionStorage.getItem('EP_SESSION_DATA');
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderBulanFilters() {
+      const row = document.getElementById('bulanFilterRow');
+      const list = BANK_CONFIG.bulanList || ['Semua Bulan'];
+      row.innerHTML = list
+        .map((b) => `<button type="button" class="chip ${b === selectedBulan ? 'active' : ''}" data-bulan="${escapeHtml(b)}">${escapeHtml(b)}</button>`)
+        .join('');
+
+      row.querySelectorAll('.chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedBulan = btn.getAttribute('data-bulan');
+          renderBulanFilters();
+          renderTaskCatalog();
+        });
+      });
+    }
+
+    function renderMateriFilters() {
+      const row = document.getElementById('materiFilterRow');
+      row.innerHTML = BANK_CONFIG.materiList
+        .map((m) => `<button type="button" class="chip ${m === selectedMateri ? 'active' : ''}" data-materi="${escapeHtml(m)}">${escapeHtml(m)}</button>`)
+        .join('');
+
+      row.querySelectorAll('.chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedMateri = btn.getAttribute('data-materi');
+          renderMateriFilters();
+          renderTaskCatalog();
+        });
+      });
+    }
+
+    function renderTaskCatalog() {
+      const list = document.getElementById('taskCatalogList');
+      const countBadge = document.getElementById('catalogCountBadge');
+
+      const filtered = BANK_CONFIG.tasks.filter((t) => {
+        const matchBulan = selectedBulan === 'Semua Bulan' || (t.bulan || '') === selectedBulan;
+        const matchMateri = selectedMateri === 'Semua Materi' || t.materi === selectedMateri;
+        return matchBulan && matchMateri;
+      });
+
+      countBadge.textContent = `${filtered.length} paket tugas`;
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="muted">Belum ada tugas untuk kombinasi filter bulan dan materi ini.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((task) => {
+          const isAuto = task.mode_penilaian === 'AUTO';
+          const metaLine = [task.tugas_id, task.bulan, task.pekan, task.materi].filter(Boolean).join(' · ');
+          return `
+            <div class="task-card">
+              <div class="task-head">
+                <div>
+                  <div class="muted" style="font-weight:700;">${escapeHtml(metaLine)}</div>
+                  <h3 style="margin:3px 0 4px; font-size:16px;">${escapeHtml(task.judul)}</h3>
+                  <div class="muted">${escapeHtml(task.ringkasan)}</div>
+                </div>
+                <span class="pill ${isAuto ? 'pill-auto' : 'pill-rubric'}">${isAuto ? 'Otomatis' : 'Rubrik Guru'}</span>
+              </div>
+              <div style="margin-top:12px;">
+                <button type="button" class="btn btn-primary" data-open-task="${escapeHtml(task.tugas_id)}">Kerjakan Tugas (${task.items.length} item)</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      list.querySelectorAll('[data-open-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-open-task');
+          const task = BANK_CONFIG.tasks.find((t) => t.tugas_id === id);
+          if (task) openTaskWorkspace(task);
+        });
+      });
+    }
+
+    function openTaskWorkspace(task) {
+      currentTask = task;
+      recordedAudioDataUrl = '';
+      audioChunks = [];
+
+      document.getElementById('catalogSection').classList.add('hidden');
+      document.getElementById('workspaceSection').classList.remove('hidden');
+      document.getElementById('feedbackBox').classList.add('hidden');
+      document.getElementById('rubricCriteriaBox').classList.toggle('hidden', task.mode_penilaian !== 'RUBRIC');
+
+      const badgeParts = [task.tugas_id, task.bulan, task.materi].filter(Boolean);
+      document.getElementById('activeTaskBadge').textContent = badgeParts.join(' · ');
+      document.getElementById('activeTaskTitle').textContent = task.judul;
+      document.getElementById('activeTaskInstruction').textContent = task.instruksi;
+
+      const audioWrap = document.getElementById('audioContainer');
+      const audioPlayer = document.getElementById('taskAudioPlayer');
+      if (task.audio_url) {
+        audioPlayer.src = task.audio_url;
+        audioWrap.classList.remove('hidden');
+      } else {
+        audioPlayer.removeAttribute('src');
+        audioWrap.classList.add('hidden');
+      }
+
+      const qContainer = document.getElementById('questionsContainer');
+      qContainer.innerHTML = task.items
+        .map((item, idx) => {
+          if (item.jenis === 'mcq') {
+            const optsHtml = item.opsi
+              .map(
+                (opt) => `
+                <label class="option-item">
+                  <input type="radio" name="${escapeHtml(item.soal_id)}" value="${escapeHtml(opt)}" />
+                  <span>${escapeHtml(opt)}</span>
+                </label>
+              `
+              )
+              .join('');
+            return `
+              <div class="question-box">
+                <div style="font-weight:700; margin-bottom:6px;">${idx + 1}. ${escapeHtml(item.pertanyaan)}</div>
+                ${optsHtml}
+              </div>
+            `;
+          }
+
+          if (item.jenis === 'short_text') {
+            return `
+              <div class="question-box">
+                <label for="${escapeHtml(item.soal_id)}" style="display:block; font-weight:700; margin-bottom:8px;">${idx + 1}. ${escapeHtml(item.pertanyaan)}</label>
+                <input id="${escapeHtml(item.soal_id)}" name="${escapeHtml(item.soal_id)}" type="text" class="input-control" placeholder="${escapeHtml(item.placeholder || 'Ketik jawaban...')}" />
+              </div>
+            `;
+          }
+
+          if (item.jenis === 'writing') {
+            return `
+              <div class="question-box">
+                <label for="${escapeHtml(item.soal_id)}" style="display:block; font-weight:700; margin-bottom:8px;">${idx + 1}. ${escapeHtml(item.pertanyaan)}</label>
+                <textarea id="${escapeHtml(item.soal_id)}" name="${escapeHtml(item.soal_id)}" placeholder="${escapeHtml(item.placeholder || 'Tulis jawaban Anda...')}" ></textarea>
+              </div>
+            `;
+          }
+
+          if (item.jenis === 'speaking') {
+            return `
+              <div class="question-box">
+                <div style="font-weight:700; margin-bottom:8px;">${idx + 1}. ${escapeHtml(item.pertanyaan)}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                  <button type="button" id="startRecBtn" class="btn btn-primary">Mulai Rekam Suara</button>
+                  <button type="button" id="stopRecBtn" class="btn btn-danger hidden">Stop Rekaman</button>
+                </div>
+                <div id="recStatus" class="muted" style="margin-bottom:8px;">Belum ada rekaman suara.</div>
+                <audio id="recordedPreview" controls class="hidden" style="width:100%; margin-bottom:10px;"></audio>
+                <label for="audioFileFallback" class="muted" style="display:block; margin-bottom:4px;">Atau unggah file audio dari HP/PC (MP3/M4A/WAV/WEBM):</label>
+                <input id="audioFileFallback" type="file" accept="audio/*" class="input-control" />
+              </div>
+            `;
+          }
+
+          return '';
+        })
+        .join('');
+
+      bindSpeakingControls();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bindSpeakingControls() {
+      const startBtn = document.getElementById('startRecBtn');
+      const stopBtn = document.getElementById('stopRecBtn');
+      const statusEl = document.getElementById('recStatus');
+      const previewEl = document.getElementById('recordedPreview');
+      const fileInput = document.getElementById('audioFileFallback');
+
+      if (!startBtn) return;
+
+      startBtn.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusEl.textContent = 'Browser tidak mendukung perekaman langsung. Silakan unggah file audio di bawah.';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+          };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            const objectUrl = URL.createObjectURL(blob);
+            previewEl.src = objectUrl;
+            previewEl.classList.remove('hidden');
+
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              recordedAudioDataUrl = String(reader.result || '');
+              statusEl.textContent = 'Rekaman suara siap dikirim.';
+            };
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach((t) => t.stop());
+          };
+
+          mediaRecorder.start();
+          startBtn.classList.add('hidden');
+          stopBtn.classList.remove('hidden');
+          statusEl.textContent = 'Sedang merekam suara... bicara dengan jelas.';
+        } catch (err) {
+          statusEl.textContent = 'Izin mikrofon ditolak atau tidak tersedia. Gunakan opsi unggah file audio.';
+        }
+      });
+
+      stopBtn.addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        stopBtn.classList.add('hidden');
+        startBtn.classList.remove('hidden');
+      });
+
+      if (fileInput) {
+        fileInput.addEventListener('change', () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          previewEl.src = URL.createObjectURL(file);
+          previewEl.classList.remove('hidden');
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            recordedAudioDataUrl = String(reader.result || '');
+            statusEl.textContent = `File audio dipilih: ${file.name}`;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+
+    function collectAnswers() {
+      const answers = [];
+      currentTask.items.forEach((item) => {
+        if (item.jenis === 'mcq') {
+          const checked = document.querySelector(`input[name="${CSS.escape(item.soal_id)}"]:checked`);
+          answers.push({ soal_id: item.soal_id, jenis: item.jenis, jawaban: checked ? checked.value : '' });
+        } else if (item.jenis === 'short_text' || item.jenis === 'writing') {
+          const el = document.getElementById(item.soal_id);
+          answers.push({ soal_id: item.soal_id, jenis: item.jenis, jawaban: el ? el.value.trim() : '' });
+        } else if (item.jenis === 'speaking') {
+          answers.push({ soal_id: item.soal_id, jenis: item.jenis, jawaban: recordedAudioDataUrl });
+        }
+      });
+      return answers;
+    }
+
+    async function handleSubmitTask(e) {
+      e.preventDefault();
+      if (!currentTask) return;
+
+      const answers = collectAnswers();
+      const emptyCount = answers.filter((a) => !a.jawaban).length;
+      if (emptyCount > 0 && !confirm(`Masih ada ${emptyCount} bagian yang kosong. Tetap kirim jawaban?`)) {
+        return;
+      }
+
+      const session = getStudentSession();
+      const feedbackBox = document.getElementById('feedbackBox');
+      const submitBtn = document.getElementById('submitTaskBtn');
+
+      const draftKey = `EP_DRAFT_${currentTask.tugas_id}`;
+      sessionStorage.setItem(draftKey, JSON.stringify({ submitted_at: new Date().toISOString(), answers }));
+
+      if (!session || !session.token) {
+        feedbackBox.className = 'alert alert-info';
+        feedbackBox.textContent = 'Jawaban tersimpan sebagai draf di perangkat. Login melalui index.html agar terhubung ke sesi dan dinilai oleh backend.';
+        feedbackBox.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submit_task',
+            token: session.token,
+            tugas_id: currentTask.tugas_id,
+            assignment_id: currentAssignmentId || currentTask.assignment_id || '',
+            answers: answers
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          feedbackBox.className = 'alert alert-success';
+          const scoreInfo =
+            data.nilai_akhir !== '' && data.nilai_akhir !== undefined
+              ? ` Nilai otomatis Anda: ${data.nilai_akhir}.`
+              : '';
+          feedbackBox.textContent = (data.message || 'Jawaban berhasil dikirim.') + scoreInfo;
+        } else {
+          feedbackBox.className = 'alert alert-info';
+          feedbackBox.textContent = `Draf tersimpan. Catatan server: ${data.error || 'Gagal memproses pengiriman.'}`;
+        }
+      } catch (err) {
+        feedbackBox.className = 'alert alert-info';
+        feedbackBox.textContent = 'Draf tersimpan di perangkat. Periksa koneksi internet untuk sinkronisasi ke Google Sheets.';
+      } finally {
+        feedbackBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Jawaban Tugas';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
