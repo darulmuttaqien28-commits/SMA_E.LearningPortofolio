@@ -14,6 +14,21 @@ const CONFIG = {
   }
 };
 
+const REKAP_HEADERS = [
+  'nis',
+  'nama_lengkap',
+  'kelas_id',
+  'nama_kelas',
+  'tugas_selesai',
+  'total_tugas_aktif',
+  'persen_selesai',
+  'rata_rata_nilai',
+  'jumlah_terlambat',
+  'status_target',
+  'pesan_peringatan',
+  'updated_at'
+];
+
 function getSpreadsheet() {
   if (CONFIG.SPREADSHEET_ID) {
     return SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
@@ -34,7 +49,7 @@ function ensureSheets(ss) {
     QUESTION_KEYS: ['tugas_id', 'soal_id', 'jenis', 'kunci_jawaban', 'bobot'],
     SUBMISSIONS: ['hasil_id', 'nis', 'tugas_id', 'assignment_id', 'kelas_id', 'status_pengerjaan', 'nilai_otomatis', 'nilai_rubrik', 'nilai_akhir', 'catatan_guru', 'terlambat', 'submitted_at', 'graded_at'],
     SUBMISSION_ITEMS: ['hasil_id', 'soal_id', 'jenis', 'jawaban_siswa', 'skor_item', 'diperiksa_oleh'],
-    REKAP_SISWA: ['nis', 'nama_lengkap', 'kelas_id', 'nama_kelas', 'tugas_selesai', 'total_tugas_aktif', 'persen_selesai', 'rata_rata_nilai', 'jumlah_terlambat', 'status_target', 'pesan_peringatan', 'updated_at']
+    REKAP_SISWA: REKAP_HEADERS
   };
 
   Object.keys(schemas).forEach((name) => {
@@ -697,7 +712,9 @@ function recalculateRekap(ss, kelasIdFilter) {
   const rekapSheet = ss.getSheetByName('REKAP_SISWA');
 
   const existingRows = rekapSheet.getDataRange().getValues();
-  const headers = existingRows[0];
+  const headers = existingRows.length > 0 && existingRows[0].length > 0
+    ? existingRows[0].map((h) => String(h).trim())
+    : REKAP_HEADERS;
   const keptRows = [headers];
 
   for (let i = 1; i < existingRows.length; i++) {
@@ -723,7 +740,13 @@ function recalculateRekap(ss, kelasIdFilter) {
     const totalActive = classAssigns.length || kelasInfo.target.minimal_tugas_wajib;
 
     const studentSubs = submissions.filter((s) => String(s.nis).trim() === nis);
-    const doneSubs = studentSubs.filter(
+    const latestByTugas = {};
+    studentSubs.forEach((s) => {
+      latestByTugas[String(s.tugas_id).trim()] = s;
+    });
+
+    const latestSubs = Object.keys(latestByTugas).map((k) => latestByTugas[k]);
+    const doneSubs = latestSubs.filter(
       (s) => String(s.status_pengerjaan).toUpperCase() === 'SELESAI' && s.nilai_akhir !== '' && !isNaN(Number(s.nilai_akhir))
     );
 
@@ -733,7 +756,7 @@ function recalculateRekap(ss, kelasIdFilter) {
       tugasSelesai > 0
         ? Math.round((doneSubs.reduce((acc, s) => acc + Number(s.nilai_akhir), 0) / tugasSelesai) * 10) / 10
         : 0;
-    const jumlahTerlambat = studentSubs.filter((s) => ['TRUE', '1', 'YA'].includes(String(s.terlambat || '').toUpperCase())).length;
+    const jumlahTerlambat = latestSubs.filter((s) => ['TRUE', '1', 'YA'].includes(String(s.terlambat || '').toUpperCase())).length;
 
     const targetAvg = kelasInfo.target.target_rata_rata;
     const minReq = kelasInfo.target.minimal_tugas_wajib;
